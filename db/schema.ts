@@ -5,7 +5,7 @@ export { roleEnum, slotStatus, staffShift, vehicalEnum };
 export const user = pgTable("user", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
-    email: text("email").unique(),
+    email: text("email").unique().notNull(),
     password: text("password").notNull(),
     phone: text("phone").notNull().unique(),
     role: roleEnum("role").default("Customer").notNull(),
