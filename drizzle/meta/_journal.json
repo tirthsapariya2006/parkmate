@@ -15,6 +15,20 @@
       "when": 1796236820190,
       "tag": "0001_mysterious_wiccan",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796320013654,
+      "tag": "0002_add_parking_slot",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796320036829,
+      "tag": "0003_drop_legacy_slot_tables",
+      "breakpoints": true
     }
   ]
 }

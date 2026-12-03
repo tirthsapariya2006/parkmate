@@ -1,40 +1,22 @@
-import { date, numeric, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-
-export const roleEnum = pgEnum("role", [
-    "Admin",
-    "Staff",
-    "Customer"
-]);
-
-export const slotStatus = pgEnum("status", [
-    "Empty",
-    "Parked",
-    "Booked"
-]);
-
-export const vehicalEnum = pgEnum("vehicalType", [
-    "Car",
-    "Bike",
-])
-
-export const staffShift = pgEnum("shift", [
-    "1",
-    "2",
-    "3",
-])
+import { date, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import { roleEnum, slotStatus, staffShift, vehicalEnum } from "./enums";
+export { roleEnum, slotStatus, staffShift, vehicalEnum };
 
 export const user = pgTable("user", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     email: text("email").unique(),
     password: text("password").notNull(),
-    phone: text("phone").notNull(),
+    phone: text("phone").notNull().unique(),
     role: roleEnum("role").default("Customer").notNull(),
-});
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+})
 
 export const admin = pgTable("Admin", {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id").references(() => user.id).notNull().unique(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
 export const staff = pgTable("Staff", {
@@ -42,17 +24,16 @@ export const staff = pgTable("Staff", {
     userId: uuid("user_id").references(() => user.id).notNull().unique(),
     joiningDate: date("joining_date").notNull(),
     salary: numeric("salary").notNull(),
-    shift: staffShift("shift").default("1"),
+    shift: staffShift("shift").default("1").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
 export const customer = pgTable("Customer", {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id").references(() => user.id).notNull().unique(),
-    vehicalType: vehicalEnum("vehical_type").notNull(),
-    vehicalNumber: text("vehical_number").notNull().unique(),
-    entryTime: timestamp("entry_time").defaultNow(),
-    exitTime: timestamp("exit_time"),
-    slot: uuid("slot"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
 export const billSchema = pgTable("bill_schema", {
@@ -61,16 +42,52 @@ export const billSchema = pgTable("bill_schema", {
     parkingTime: numeric("time").notNull(),
     fees: numeric("fees").notNull(),
     date: date("date").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
-export const carSlot = pgTable("car_slot", {
+export const parkingSlot = pgTable("parking_slot", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
-    status: slotStatus("status").default("Empty"),
+    vehicleType: vehicalEnum("vehicle_type").notNull(),
+    status: slotStatus("status").default("Empty").notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
-export const bikeSlot = pgTable("bike_slot", {
+export const vehicle = pgTable("vehicle", {
     id: uuid("id").primaryKey().defaultRandom(),
-    name: text("name").notNull(),
-    status: slotStatus("status").default("Empty"),
+    customerId: uuid("customer_id")
+        .references(() => customer.id, {
+            onDelete: "cascade",
+        })
+        .notNull(),
+    vehicleType: vehicalEnum("vehicle_type").notNull(),
+    vehicleNumber: text("vehicle_number")
+        .notNull()
+        .unique(),
+    createdAt: timestamp("created_at")
+        .defaultNow()
+        .notNull(),
+    updatedAt: timestamp("updated_at")
+        .defaultNow()
+        .notNull(),
 })
+
+export const parkingSession = pgTable("parking_session", {
+    id: uuid("id").primaryKey().defaultRandom(),
+    vehicleId: uuid("vehicle_id")
+        .references(() => vehicle.id)
+        .notNull(),
+    slotId: uuid("slot_id")
+        .references(() => parkingSlot.id)
+        .notNull(),
+    entryTime: timestamp("entry_time")
+        .defaultNow()
+        .notNull(),
+    exitTime: timestamp("exit_time"),
+    status: text("status")
+        .default("Active")
+        .notNull(),
+    createdAt: timestamp("created_at")
+        .defaultNow()
+        .notNull(),
+});
