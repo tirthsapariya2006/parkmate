@@ -3,8 +3,8 @@ import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { comparePassword } from "@/lib/password";
-import { generateToken } from "@/lib/auth";
+import { comparePassword } from "@/lib/token/password";
+import { generateToken } from "@/lib/token/auth";
 import { loginSchema } from "@/lib/validators/auth";
 
 export async function POST(req: NextRequest) {

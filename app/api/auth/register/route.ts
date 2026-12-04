@@ -3,7 +3,7 @@ import { eq, or } from "drizzle-orm";
 
 import { db } from "@/db";
 import { users, customer } from "@/db/schema";
-import { hashPassword } from "@/lib/password";
+import { hashPassword } from "@/lib/token/password";
 import { registerSchema } from "@/lib/validators/auth";
 
 export async function POST(req: NextRequest) {
