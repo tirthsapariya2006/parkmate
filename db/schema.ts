@@ -2,7 +2,7 @@ import { date, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-co
 import { roleEnum, slotStatus, staffShift, vehicalEnum } from "./enums";
 export { roleEnum, slotStatus, staffShift, vehicalEnum };
 
-export const user = pgTable("user", {
+export const users = pgTable("users", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     email: text("email").unique().notNull(),
@@ -13,15 +13,15 @@ export const user = pgTable("user", {
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
-export const admin = pgTable("Admin", {
+export const admin = pgTable("admin", {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: uuid("user_id").references(() => user.id).notNull().unique(),
+    userId: uuid("user_id").references(() => users.id).notNull().unique(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
-export const staff = pgTable("Staff", {
+export const staff = pgTable("staff", {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: uuid("user_id").references(() => user.id).notNull().unique(),
+    userId: uuid("user_id").references(() => users.id).notNull().unique(),
     joiningDate: date("joining_date").notNull(),
     salary: numeric("salary").notNull(),
     shift: staffShift("shift").default("1").notNull(),
@@ -29,9 +29,9 @@ export const staff = pgTable("Staff", {
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
-export const customer = pgTable("Customer", {
+export const customer = pgTable("customer", {
     id: uuid("id").primaryKey().defaultRandom(),
-    userId: uuid("user_id").references(() => user.id).notNull().unique(),
+    userId: uuid("user_id").references(() => users.id).notNull().unique(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })

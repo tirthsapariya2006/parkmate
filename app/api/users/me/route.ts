@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import { user } from "@/db/schema";
+import { users } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
@@ -24,8 +24,8 @@ export async function GET() {
       return response;
     }
 
-    const currentUser = await db.query.user.findFirst({
-      where: eq(user.email, session.email),
+    const currentUser = await db.query.users.findFirst({
+      where: eq(users.email, session.email),
       columns: {
         id: true,
         name: true,

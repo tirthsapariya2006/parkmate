@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import { user } from "@/db/schema";
+import { users } from "@/db/schema";
 import { comparePassword } from "@/lib/password";
 import { generateToken } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators/auth";
@@ -28,8 +28,8 @@ export async function POST(req: NextRequest) {
 
     const normalizedEmail = email.trim().toLowerCase();
 
-    const existingUser = await db.query.user.findFirst({
-      where: eq(user.email, normalizedEmail),
+    const existingUser = await db.query.users.findFirst({
+      where: eq(users.email, normalizedEmail),
     });
 
     if (!existingUser) {
