@@ -1,6 +1,6 @@
 import { date, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import { roleEnum, slotStatus, staffShift, vehicalEnum } from "./enums";
-export { roleEnum, slotStatus, staffShift, vehicalEnum };
+import { roleEnum, slotStatus, staffShift, vehicleEnum } from "./enums";
+export { roleEnum, slotStatus, staffShift, vehicleEnum };
 
 export const users = pgTable("users", {
     id: uuid("id").primaryKey().defaultRandom(),
@@ -48,19 +48,19 @@ export const billSchema = pgTable("bill_schema", {
 export const parkingSlot = pgTable("parking_slot", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
-    vehicleType: vehicalEnum("vehicle_type").notNull(),
+    vehicleType: vehicleEnum("vehicle_type").notNull(),
     status: slotStatus("status").default("Empty").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
-export const vehicle = pgTable("vehicle", {
+export const vehicle = pgTable("vehicle", { 
     id: uuid("id").primaryKey().defaultRandom(),
     customerId: uuid("customer_id")
         .references(() => customer.id, {
             onDelete: "cascade",
         })
         .notNull(),
-    vehicleType: vehicalEnum("vehicle_type").notNull(),
+    vehicleType: vehicleEnum("vehicle_type").notNull(),
     vehicleNumber: text("vehicle_number")
         .notNull()
         .unique(),

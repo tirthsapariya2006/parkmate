@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
                     id: users.id,
                     name: users.name,
                     email: users.email,
-                    phone: users.phone,
+                    phone: users.phone, 
                     role: users.role,
                 });
 

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 
 import { db } from "@/db";
-import { users } from "@/db/schema";
+import { users, customer } from "@/db/schema";
 import { comparePassword } from "@/lib/token/password";
 import { generateToken } from "@/lib/token/auth";
 import { loginSchema } from "@/lib/validators/auth";
@@ -57,9 +57,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let customerId: string | undefined;
+
+    if (existingUser.role === "Customer") {
+      const existingCustomer = await db.query.customer.findFirst({
+        where: eq(customer.userId, existingUser.id),
+      });
+
+      console.log("Existing User ID:", existingUser.id);
+      console.log("Existing Customer:", existingCustomer);
+
+      if (!existingCustomer) {
+        return NextResponse.json({
+          success: false,
+          message: "Customer profile not found",
+        }, { status: 404 });
+      }
+
+      customerId = existingCustomer.id;
+    }
+
+
     const token = await generateToken({
       email: existingUser.email,
       role: existingUser.role,
+      customerId,
     });
 
     const response = NextResponse.json({

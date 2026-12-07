@@ -12,7 +12,7 @@ export const slotStatus = pgEnum("status", [
     "Booked"
 ]);
 
-export const vehicalEnum = pgEnum("vehicalType", [
+export const vehicleEnum = pgEnum("vehicalType", [
     "Car",
     "Bike",
 ])
