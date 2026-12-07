@@ -36,7 +36,7 @@ export const customer = pgTable("customer", {
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
-export const billSchema = pgTable("bill_schema", {
+export const billSchema = pgTable("bill_schema", { 
     id: uuid("id").primaryKey().defaultRandom(),
     customerId: uuid("customer_id").references(() => customer.id).notNull(),
     parkingTime: numeric("time").notNull(),

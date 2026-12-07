@@ -7,9 +7,9 @@ import { getCurrentUser } from "@/lib/token/auth";
 
 export async function GET() {
   try {
-    const session = await getCurrentUser();
+    const user = await getCurrentUser();
 
-    if (!session) {
+    if (!user) {
       const response = NextResponse.json(
         {
           success: false,
@@ -24,7 +24,7 @@ export async function GET() {
     }
 
     const currentUser = await db.query.users.findFirst({
-      where: eq(users.email, session.email),
+      where: eq(users.email, user.email),
       columns: {
         id: true,
         name: true,
