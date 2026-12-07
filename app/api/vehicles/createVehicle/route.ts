@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
             message: "Vehicle added successfully",
             data: result,
         }, { status: 201 });
-
+ 
     } catch (error: unknown) {
         console.error("Create vehicle error:", error);
 

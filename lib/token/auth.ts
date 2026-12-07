@@ -21,7 +21,7 @@ export function generateToken(payload: JwtPayload) {
         customerId: payload.customerId,
     })
         .setProtectedHeader({ alg: "HS256" })
-        .setSubject(payload.email)
+        .setSubject(payload.email) 
         .setIssuedAt()
         .setExpirationTime("7d")
         .sign(JWT_SECRET);
