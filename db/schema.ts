@@ -2,7 +2,7 @@ import { date, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-co
 import { roleEnum, slotStatus, staffShift, vehicleEnum } from "./enums";
 export { roleEnum, slotStatus, staffShift, vehicleEnum };
 
-export const users = pgTable("users", {
+export const users = pgTable("users", { 
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     email: text("email").unique().notNull(),

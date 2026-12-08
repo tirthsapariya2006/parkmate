@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(req: NextRequest) {
     try {
         const user = await getCurrentUser();
- 
+
         console.log(user)
 
         if (!user || user.role !== "Customer" || !user.customerId) {
