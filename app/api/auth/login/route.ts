@@ -59,7 +59,17 @@ export async function POST(req: NextRequest) {
 
     let customerId: string | undefined;
 
-    if (existingUser.role === "Customer") {
+    if (existingUser.role !== "Admin") {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Access denied. Only Admin can log in.",
+        },
+        { status: 403 }
+      );
+    }
+
+    if (existingUser.role === "Admin") {
       const existingCustomer = await db.query.customer.findFirst({
         where: eq(customer.userId, existingUser.id),
       });
