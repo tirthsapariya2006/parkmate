@@ -9,6 +9,8 @@ export async function GET() {
   try {
     const user = await getCurrentUser();
 
+    console.log(user);  // getting null (solve problem.)
+
     if (!user) {
       const response = NextResponse.json(
         {

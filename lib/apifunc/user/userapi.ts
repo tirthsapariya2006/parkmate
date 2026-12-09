@@ -29,3 +29,22 @@ export async function getCurrentUser() {
 
     return data.json();
 }
+
+const handleDeleteCustomer = async (id: string) => {
+    try {
+        const res = await fetch(`/api/customer/${id}`, {
+            method: "DELETE",
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(data.message);
+        }
+
+        console.log(data.message);
+
+    } catch (error) {
+        console.error(error);
+    }
+};

@@ -34,6 +34,7 @@ export const customer = pgTable("customer", {
     userId: uuid("user_id").references(() => users.id).notNull().unique(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
+    deletedAt: timestamp("deleted_at"),
 })
 
 export const billSchema = pgTable("bill_schema", {
