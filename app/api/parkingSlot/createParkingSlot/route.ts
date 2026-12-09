@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
     try {
         const user = await getCurrentUser();
 
-        if (!user || !["Customer", "Staff", "Admin"].includes(user.role)) {
+        if (!user || user.role !== "Admin") {
             return NextResponse.json({
                 success: false,
                 message: "Unauthorized",

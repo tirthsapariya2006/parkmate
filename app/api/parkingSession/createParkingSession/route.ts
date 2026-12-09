@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
     try {
         const user = await getCurrentUser();
 
-        if (!user || !["Customer", "Staff", "Admin"].includes(user.role)) {
+        if (!user || user.role !== "Admin") {
             return NextResponse.json({
                 success: false,
                 message: "Unauthorized",
@@ -53,6 +53,13 @@ export async function POST(req: NextRequest) {
             return NextResponse.json({
                 success: false,
                 message: "Parking slot not found",
+            }, { status: 404 });
+        }
+
+        if(existingVehicle.vehicleType !== existingSlot.vehicleType){
+            return NextResponse.json({
+                success: false,
+                message: `This is not ${existingVehicle.vehicleType} parking.`,
             }, { status: 404 });
         }
 

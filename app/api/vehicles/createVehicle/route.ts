@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
         console.log(user)
 
-        if (!user || user.role !== "Customer" || !user.customerId) {
+        if (!user || user.role !== "Admin" || !user.customerId) {
             return NextResponse.json({
                 success: false,
                 message: "Unauthorized",

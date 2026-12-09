@@ -1,8 +1,8 @@
 import { date, numeric, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import { roleEnum, slotStatus, staffShift, vehicleEnum } from "./enums";
-export { roleEnum, slotStatus, staffShift, vehicleEnum };
+import { roleEnum, sessionStatus, slotStatus, staffShift, vehicleEnum } from "./enums";
+export { roleEnum, sessionStatus, slotStatus, staffShift, vehicleEnum };
 
-export const users = pgTable("users", { 
+export const users = pgTable("users", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
     email: text("email").unique().notNull(),
@@ -36,8 +36,9 @@ export const customer = pgTable("customer", {
     updatedAt: timestamp("updated_at").defaultNow().notNull(),
 })
 
-export const billSchema = pgTable("bill_schema", { 
+export const billSchema = pgTable("bill_schema", {
     id: uuid("id").primaryKey().defaultRandom(),
+    billNumber: text("bill_number").notNull().unique(),
     customerId: uuid("customer_id").references(() => customer.id).notNull(),
     parkingTime: numeric("time").notNull(),
     fees: numeric("fees").notNull(),
@@ -53,7 +54,7 @@ export const parkingSlot = pgTable("parking_slot", {
     createdAt: timestamp("created_at").defaultNow().notNull(),
 })
 
-export const vehicle = pgTable("vehicle", { 
+export const vehicle = pgTable("vehicle", {
     id: uuid("id").primaryKey().defaultRandom(),
     customerId: uuid("customer_id")
         .references(() => customer.id, {
@@ -84,7 +85,7 @@ export const parkingSession = pgTable("parking_session", {
         .defaultNow()
         .notNull(),
     exitTime: timestamp("exit_time"),
-    status: text("status")
+    status: sessionStatus("status")
         .default("Active")
         .notNull(),
     createdAt: timestamp("created_at")
